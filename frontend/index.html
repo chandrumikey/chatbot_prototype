@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ChatBot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI ChatBot</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="model-selector">
+                    <label for="modelSelect">
+                        <i class="fas fa-microchip"></i>
+                        AI Model:
+                    </label>
+                    <select id="modelSelect" class="model-dropdown">
+                        <option value="llama3-8b-8192">Llama 3 8B</option>
+                        <option value="llama3-70b-8192">Llama 3 70B</option>
+                        <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+                        <option value="gemma-7b-it">Gemma 7B</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3>Conversations</h3>
+                    <button class="new-chat-btn" id="newChatBtn" title="New Chat">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="conversations" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="main-content">
+                <div class="chat-container" id="chatContainer">
+                    <div class="welcome-message" id="welcomeMessage">
+                        <div class="welcome-content">
+                            <i class="fas fa-robot"></i>
+                            <h2>Welcome to AI ChatBot</h2>
+                            <p>Start a new conversation or select an existing one to begin chatting</p>
+                            <button class="start-chat-btn" id="startChatBtn">
+                                <i class="fas fa-plus"></i>
+                                Start New Chat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="chat-interface hidden" id="chatInterface">
+                        <div class="chat-header">
+                            <h3 id="chatTitle">Chat</h3>
+                            <div class="chat-stats">
+                                <span id="messageCount">0 messages</span>
+                            </div>
+                        </div>
+                        <div class="messages-container" id="messagesContainer">
+                            <!-- Messages will appear here -->
+                        </div>
+                        <form class="message-form" id="messageForm">
+                            <div class="input-container">
+                                <textarea 
+                                    id="messageInput" 
+                                    placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)" 
+                                    rows="1"
+                                ></textarea>
+                                <button type="submit" class="send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay hidden" id="errorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Error</h3>
+                <button class="close-btn" id="closeErrorModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">An error occurred</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="confirmError">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
